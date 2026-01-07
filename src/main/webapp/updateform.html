@@ -1,63 +1,62 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
 <meta charset="UTF-8">
 <title>Update Player</title>
 
 <style>
 body{
-   height:100vh;
-   display:flex;
-   justify-content:center;
-   align-items:center;
-   background:linear-gradient(135deg,#0b1c2d,#1e3c72); /* BCCI Blue */
-   font-family: "Segoe UI", Arial, sans-serif;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#0b1c2d,#1e3c72);
+  font-family:Segoe UI,Arial;
 }
 .card{
-   background:#111827;
-   padding:35px;
-   width:380px;
-   border-radius:15px;
-   box-shadow:0 20px 40px rgba(0,0,0,0.4);
-   text-align:center;
+  background:#111827;
+  padding:35px;
+  width:380px;
+  border-radius:15px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.5);
+  text-align:center;
 }
-h2{
-   color:#1e90ff;
-   margin-bottom:20px;
-}
+h2{color:#1e90ff;margin-bottom:20px;}
 input{
-   width:100%;
-   padding:12px;
-   border-radius:8px;
-   border:none;
-   margin-bottom:15px;
-   font-size:15px;
+  width:100%;
+  padding:12px;
+  border-radius:8px;
+  border:none;
+  margin-bottom:15px;
 }
 button{
-   width:100%;
-   padding:12px;
-   border:none;
-   border-radius:8px;
-   background:#1e90ff;
-   color:white;
-   font-size:16px;
-   cursor:pointer;
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:8px;
+  background:#1e90ff;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
 }
-button:hover{
-   background:#1565c0;
-}
+button:hover{background:#1565c0;}
 </style>
+
+<script>
+function confirmFetch(){
+  return confirm("Do you want to update this player?");
+}
+</script>
 </head>
 
 <body>
 <div class="card">
-   <h2>✏️ Update Player</h2>
+  <h2>✏ Update Player</h2>
 
-   <!-- IMPORTANT: method MUST be GET -->
-   <form method="GET" action="editform.do">
-      <input name="id" placeholder="Enter Player ID" required>
-      <button>Get Player</button>
-   </form>
+  <form method="get" action="editform.do" onsubmit="return confirmFetch()">
+    <input name="id" placeholder="Enter Player ID" required>
+    <button>Get Player</button>
+  </form>
 </div>
 </body>
 </html>

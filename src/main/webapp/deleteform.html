@@ -3,25 +3,60 @@
 <head>
 <meta charset="UTF-8">
 <title>Delete Player</title>
+
+<style>
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#3a0f0f,#7a1c1c);
+  font-family:Segoe UI,Arial;
+}
+.card{
+  background:#111827;
+  padding:35px;
+  width:380px;
+  border-radius:15px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.5);
+  text-align:center;
+}
+h2{color:#ff4d4d;margin-bottom:20px;}
+input{
+  width:100%;
+  padding:12px;
+  border-radius:8px;
+  border:none;
+  margin-bottom:15px;
+}
+button{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:8px;
+  background:#ff4d4d;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+button:hover{background:#cc0000;}
+</style>
+
+<script>
+function confirmDelete(){
+  return confirm("⚠ Are you sure you want to delete this player?");
+}
+</script>
 </head>
-<body style="font-family:Arial;background:#0b1c2d;color:white;">
 
-<center>
-<h2 style="color:#ff4d4d">🗑 Delete Cricket Player</h2>
+<body>
+<div class="card">
+  <h2>🗑 Delete Player</h2>
 
-<form action="delete.do" method="post">
-
-      style="background:#111827;padding:30px;width:350px;border-radius:15px;">
-
-    <input type="number" name="id" placeholder="Enter Player ID" required
-           style="width:100%;padding:12px;margin-bottom:15px;border-radius:8px;border:none;">
-
-    <button type="submit"
-            style="background:#ff4d4d;color:white;padding:12px;border:none;border-radius:10px;">
-        Delete Player
-    </button>
-</form>
-</center>
-
+  <form method="post" action="delete.do" onsubmit="return confirmDelete()">
+    <input name="id" placeholder="Enter Player ID" required>
+    <button>Delete Player</button>
+  </form>
+</div>
 </body>
 </html>

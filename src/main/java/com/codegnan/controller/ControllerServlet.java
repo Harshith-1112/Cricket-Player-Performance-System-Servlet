@@ -56,6 +56,35 @@ public class ControllerServlet extends HttpServlet {
             }
             out.println("</center></body></html>");
         }
+
+        // ✅ SHOW UPDATE FORM (FIXED)
+        else if (uri.endsWith("editform.do")) {
+
+            int id = Integer.parseInt(req.getParameter("id"));
+            CricketPlayer p = service.getPlayerById(id);
+
+            if (p == null) {
+                req.getRequestDispatcher("notexisted.html").forward(req, res);
+                return;
+            }
+
+            out.println("<html><body style='background:#0b1c2d;color:white;font-family:Arial'>");
+            out.println("<center><h2 style='color:#1e90ff'>✏ Update Player</h2>");
+
+            out.println("<form method='post' action='update.do'>");
+            out.println("<input type='hidden' name='id' value='" + p.getId() + "'>");
+
+            out.println("Name: <input name='name' value='" + p.getName() + "'><br><br>");
+            out.println("Role: <input name='role' value='" + p.getRole() + "'><br><br>");
+            out.println("Matches: <input name='matches' value='" + p.getMatches() + "'><br><br>");
+            out.println("Runs: <input name='runs' value='" + p.getRuns() + "'><br><br>");
+            out.println("Wickets: <input name='wickets' value='" + p.getWickets() + "'><br><br>");
+
+            out.println("<button>Update Player</button>");
+            out.println("</form>");
+
+            out.println("</center></body></html>");
+        }
     }
 
     // ================= POST =================
@@ -66,6 +95,7 @@ public class ControllerServlet extends HttpServlet {
 
         // ✅ ADD PLAYER
         if (uri.endsWith("add.do")) {
+
             CricketPlayer p = new CricketPlayer(
                 Integer.parseInt(req.getParameter("id")),
                 req.getParameter("name"),
@@ -79,6 +109,7 @@ public class ControllerServlet extends HttpServlet {
 
         // ✅ SEARCH PLAYER
         else if (uri.endsWith("search.do")) {
+
             int id = Integer.parseInt(req.getParameter("id"));
             CricketPlayer p = service.getPlayerById(id);
 
@@ -99,12 +130,14 @@ public class ControllerServlet extends HttpServlet {
 
         // ✅ DELETE PLAYER
         else if (uri.endsWith("delete.do")) {
+
             int id = Integer.parseInt(req.getParameter("id"));
             redirect(service.deletePlayer(id), req, res);
         }
 
-        // ✅ UPDATE PLAYER
+        // ✅ UPDATE PLAYER (WORKING)
         else if (uri.endsWith("update.do")) {
+
             CricketPlayer p = new CricketPlayer(
                 Integer.parseInt(req.getParameter("id")),
                 req.getParameter("name"),
