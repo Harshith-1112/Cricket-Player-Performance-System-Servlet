@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Menu | Cricket Player Performance System</title>
+
+<style>
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* BACKGROUND – SAME AS ADD FORM */
+body {
+    height: 100vh;
+    background: linear-gradient(120deg, #0f2027, #203a43, #2c5364);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* GLASS MENU CARD */
+.menu-card {
+    width: 90%;
+    max-width: 420px;
+    padding: 35px;
+    border-radius: 26px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.35);
+}
+
+/* TITLE */
+.menu-card h2 {
+    text-align: center;
+    margin-bottom: 28px;
+    color: #ffffff;
+    font-size: 26px;
+    letter-spacing: 1px;
+}
+
+/* MENU BUTTONS */
+.menu-card a {
+    display: block;
+    text-decoration: none;
+    margin: 14px 0;
+    padding: 16px;
+    border-radius: 14px;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 600;
+    color: #ffffff;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    transition: all 0.3s ease;
+}
+
+/* HOVER EFFECT – SAME FEEL AS FORM */
+.menu-card a:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(90deg, #4facfe, #00f2fe);
+    color: #0f172a;
+    box-shadow: 0 12px 28px rgba(79,172,254,0.6);
+}
+
+/* ICON SPACE */
+.menu-card span {
+    margin-right: 10px;
+    font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="menu-card">
+    <h2>🏏 Player Menu</h2>
+
+    <a href="addform.html" target="body">
+        <span>➕</span> Add Player
+    </a>
+
+    <a href="searchform.html" target="body">
+        <span>🔍</span> Search Player
+    </a>
+
+    <a href="updateform.html" target="body">
+        <span>✏️</span> Update Player
+    </a>
+
+    <a href="deleteform.html" target="body">
+        <span>🗑️</span> Delete Player
+    </a>
+
+    <a href="list.do" target="body">List Players</a>
+
+</div>
+
+</body>
+</html>

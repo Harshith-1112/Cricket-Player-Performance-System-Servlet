@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add Player</title>
+</head>
+
+<body style="
+margin:0;
+height:100vh;
+font-family:Segoe UI,Arial;
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+">
+
+<div style="
+background:linear-gradient(145deg,#0b1d33,#08182b);
+padding:35px;
+width:420px;
+border-radius:18px;
+box-shadow:0 25px 50px rgba(0,0,0,0.6);
+text-align:center;
+">
+
+<h2 style="color:#1e90ff;margin-bottom:25px;">
+➕ Add Cricket Player
+</h2>
+
+<form method="POST" action="add.do">
+
+<input name="id" placeholder="Player ID" required
+style="
+width:100%;
+padding:12px;
+margin-bottom:12px;
+border-radius:10px;
+border:none;
+font-size:15px;
+">
+
+<input name="name" placeholder="Player Name" required
+style="
+width:100%;
+padding:12px;
+margin-bottom:12px;
+border-radius:10px;
+border:none;
+font-size:15px;
+">
+
+<input name="role" placeholder="Role (Batsman / Bowler)" required
+style="
+width:100%;
+padding:12px;
+margin-bottom:12px;
+border-radius:10px;
+border:none;
+font-size:15px;
+">
+
+<input name="matches" placeholder="Matches Played" required
+style="
+width:100%;
+padding:12px;
+margin-bottom:12px;
+border-radius:10px;
+border:none;
+font-size:15px;
+">
+
+<input name="runs" placeholder="Total Runs" required
+style="
+width:100%;
+padding:12px;
+margin-bottom:12px;
+border-radius:10px;
+border:none;
+font-size:15px;
+">
+
+<input name="wickets" placeholder="Total Wickets" required
+style="
+width:100%;
+padding:12px;
+margin-bottom:18px;
+border-radius:10px;
+border:none;
+font-size:15px;
+">
+
+<button style="
+width:100%;
+padding:14px;
+border:none;
+border-radius:12px;
+font-size:17px;
+font-weight:bold;
+background:#1e90ff;
+color:white;
+cursor:pointer;
+">
+Add Player
+</button>
+
+</form>
+</div>
+
+</body>
+</html>
